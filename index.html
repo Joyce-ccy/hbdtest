@@ -232,7 +232,15 @@
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm">★</span>
+        <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
+        <button
+          id="adminToggleStarBtn"
+          type="button"
+          onclick="toggleAdminMode(event)"
+          title="切換管理員模式"
+          aria-label="切換管理員模式"
+          class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
+        >★</button>
         <span>Howie 1st Birthday Party</span>
         <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
       </a>
@@ -968,7 +976,29 @@
 
   <script>
     const ADMIN_DELETE_PASSWORD = 'howie2027';
-    const isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+    let isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+
+function updateAdminModeUI() {
+  const badge = document.getElementById('adminModeBadge');
+  const starBtn = document.getElementById('adminToggleStarBtn');
+  if (badge) badge.classList.toggle('hidden', !isAdminMode);
+  if (starBtn) {
+    starBtn.classList.toggle('ring-2', isAdminMode);
+    starBtn.classList.toggle('ring-[#DC2626]', isAdminMode);
+    starBtn.classList.toggle('ring-offset-1', isAdminMode);
+  }
+}
+
+function toggleAdminMode(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  isAdminMode = !isAdminMode;
+  updateAdminModeUI();
+  renderWishesWall();
+  showToast(isAdminMode ? '已開啟管理員模式（親友祝福牆已顯示刪除按鈕）' : '已關閉管理員模式');
+}
 
     const TRANSIT_DATA = {
       tra: {
@@ -1291,7 +1321,7 @@
     const STORAGE_VOTES_KEY = 'howie_party_2027_v2_votes';
     const STORAGE_WISHES_KEY = 'howie_party_2027_v2_wishes';
     const STORAGE_SEATING_KEY = 'howie_party_2027_v2_seating';
-    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxArw8ioJNHx0-wEocz-fj-PMXzrGNVsiZg8o-cleFMUrCFjtVi69VsI5RHEfkQOqNC/exec';
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw2lln_43GH0C-3jexzaqpBFgWn_VvVklD0AY8thc5n5VEoq4WthNyXtv0A3MR0xv5B/exec';
 
     const PREDICTION_ITEMS = [
       { id: 'stethoscope', name: '聽診器', meaning: '白衣天使／醫護專家', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v10a8 8 0 0 0 16 0V8"/><path d="M11 8h6M27 8h6"/><path d="M22 26v6a8 8 0 0 0 16 0v-5"/><circle cx="38" cy="23" r="4" fill="#C8A86B" fill-opacity="0.28"/></svg>` },
@@ -2756,9 +2786,7 @@
     });
 
     window.addEventListener('load', () => {
-      if (isAdminMode) {
-        document.getElementById('adminModeBadge')?.classList.remove('hidden');
-      }
+      updateAdminModeUI();
       initStardustCanvas();
       updateCountdown();
       setInterval(updateCountdown, 1000);
