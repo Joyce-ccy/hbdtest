@@ -231,19 +231,20 @@
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-        <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-        <button
-          id="adminToggleStarBtn"
-          type="button"
-          onclick="toggleAdminMode(event)"
-          title="切換管理員模式"
-          aria-label="切換管理員模式"
-          class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
-        >★</button>
-        <span>Howie 1st Birthday Party</span>
-        <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
-      </a>
+      <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
+  <button
+    id="adminToggleStarBtn"
+    type="button"
+    onclick="toggleAdminMode(event)"
+    title="切換管理員模式"
+    aria-label="切換管理員模式"
+    class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
+  >★</button>
+  <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition">
+    Howie 1st Birthday Party
+  </a>
+  <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
+</div>
 
       <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold">
         <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
