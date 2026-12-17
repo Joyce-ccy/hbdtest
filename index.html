@@ -785,10 +785,17 @@
                 </div>
               </div>
 
+              <div id="selectionBanner" class="hidden rounded-2xl bg-[#6E8195] text-white px-4 py-2.5 flex items-center justify-between gap-3 shadow-sm">
+                <span id="selectionBannerText" class="text-xs sm:text-sm font-bold leading-snug"></span>
+                <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="shrink-0 px-3.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition cursor-pointer">
+                  取消選取
+                </button>
+              </div> 
+
               <div id="seatingGuestList" class="flex flex-wrap gap-2.5 max-h-[260px] overflow-y-auto pr-1 p-1.5"></div>
             </div>
 
-            <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 sm:p-6 space-y-6">
+            <div class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
                 <div>
                   <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">現場桌位配置（上方舞台・下方左右各一圓桌）</h2>
@@ -821,7 +828,6 @@
 
                   <div id="roundTable1" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
                     <div class="absolute inset-[74px] rounded-full bg-gradient-to-br from-[#FBF8F1] to-[#F3E9D2] border-4 border-[#C8A86B] shadow-inner flex flex-col items-center justify-center text-center p-2">
-                      <span class="text-[10px] font-bold tracking-widest text-[#9F7B38]">TABLE 01</span>
                       <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第一桌</span>
                       <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">共 11 席</span>
                     </div>
@@ -829,7 +835,7 @@
                   </div>
                 </div>
 
-                <div class="rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-sm flex flex-col items-center overflow-hidden">
+                <div class="rounded-2xl bg-white border-2 border-[#6E8195] p-4 shadow-sm flex flex-col items-center overflow-hidden">
                   <div class="w-full flex items-center justify-between gap-2 mb-2">
                     <span class="px-2.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-xs font-extrabold">
                       第二桌（親友桌・11 席）
@@ -839,7 +845,6 @@
 
                   <div id="roundTable2" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
                     <div class="absolute inset-[74px] rounded-full bg-gradient-to-br from-[#F8FAFC] to-[#E8EEF5] border-4 border-[#6E8195] shadow-inner flex flex-col items-center justify-center text-center p-2">
-                      <span class="text-[10px] font-bold tracking-widest text-[#55677A]">TABLE 02</span>
                       <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第二桌</span>
                       <span class="text-[10px] text-[#6E8195] mt-0.5 leading-tight">共 11 席</span>
                     </div>
@@ -979,27 +984,27 @@
     const ADMIN_DELETE_PASSWORD = 'howie2027';
     let isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
 
-function updateAdminModeUI() {
-  const badge = document.getElementById('adminModeBadge');
-  const starBtn = document.getElementById('adminToggleStarBtn');
-  if (badge) badge.classList.toggle('hidden', !isAdminMode);
-  if (starBtn) {
-    starBtn.classList.toggle('ring-2', isAdminMode);
-    starBtn.classList.toggle('ring-[#DC2626]', isAdminMode);
-    starBtn.classList.toggle('ring-offset-1', isAdminMode);
-  }
-}
+    function updateAdminModeUI() {
+    const badge = document.getElementById('adminModeBadge');
+    const starBtn = document.getElementById('adminToggleStarBtn');
+    if (badge) badge.classList.toggle('hidden', !isAdminMode);
+    if (starBtn) {
+        starBtn.classList.toggle('ring-2', isAdminMode);
+        starBtn.classList.toggle('ring-[#DC2626]', isAdminMode);
+        starBtn.classList.toggle('ring-offset-1', isAdminMode);
+    }
+    }
 
-function toggleAdminMode(e) {
-  if (e) {
-    e.preventDefault();
-    e.stopPropagation();
-  }
-  isAdminMode = !isAdminMode;
-  updateAdminModeUI();
-  renderWishesWall();
-  showToast(isAdminMode ? '已開啟管理員模式（親友祝福牆已顯示刪除按鈕）' : '已關閉管理員模式');
-}
+    function toggleAdminMode(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    isAdminMode = !isAdminMode;
+    updateAdminModeUI();
+    renderWishesWall();
+    showToast(isAdminMode ? '已開啟管理員模式（親友祝福牆已顯示刪除按鈕）' : '已關閉管理員模式');
+    }
 
     const TRANSIT_DATA = {
       tra: {
@@ -1128,6 +1133,7 @@ function toggleAdminMode(e) {
 
     const pad2 = n => String(n).padStart(2, '0');
 
+    // 信封開關
     let envelopeHideTimer = null;
     function openEnvelope() {
       const overlay = document.getElementById('envelopeOverlay');
@@ -1148,6 +1154,7 @@ function toggleAdminMode(e) {
       overlay.classList.remove('opened');
     }
 
+    // 倒數計時器
     function updateCountdown() {
       const diff = Math.max(0, new Date('2027-02-21T12:00:00+08:00').getTime() - Date.now());
       document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -1234,6 +1241,7 @@ function toggleAdminMode(e) {
       `;
     }
 
+    // 樓層動線圖縮放拖曳
     let modalScale = 1, modalPanX = 0, modalPanY = 0, isDraggingModal = false, dragStartX = 0, dragStartY = 0, initialPinchDistance = null, initialPinchScale = 1;
 
     function applyModalTransform() {
@@ -1877,6 +1885,7 @@ function toggleAdminMode(e) {
 
     const makeGuestKey = (name, title) => `${String(name || '').trim()}||${String(title || '').trim()}`;
 
+    // 正規化座位內部 ID（將 T1-01 / 第一桌 #1 / #1 統一轉成 T1-1 格式）
     function normalizeSeatId(rawSeatId, rawTableName = '') {
       const s = String(rawSeatId || '').trim();
       const t = String(rawTableName || '').trim();
@@ -1900,6 +1909,7 @@ function toggleAdminMode(e) {
       return '';
     }
 
+    // 需求 2 & 4：格式化顯示文字（例：T1-1 -> 第一桌 #1）
     function formatSeatDisplay(seatId) {
       const norm = normalizeSeatId(seatId);
       const m = norm.match(/^T([12])-(\d+)$/);
@@ -1907,7 +1917,8 @@ function toggleAdminMode(e) {
       const tableLabel = m[1] === '1' ? '第一桌' : '第二桌';
       return `${tableLabel} #${m[2]}`;
     }
-
+    
+    // 需求 4：拆分為「桌號」與「座位」（例：T1-1 -> { tableName: '第一桌', seatLabel: '#1' }）
     function splitSeatIdToColumns(seatId) {
       const norm = normalizeSeatId(seatId);
       const m = norm.match(/^T([12])-(\d+)$/);
@@ -2022,7 +2033,7 @@ function toggleAdminMode(e) {
         bannerText.innerHTML = `已選取「<span class="text-[#2E3A46] underline">${escapeHTML(selectedGuest.name)}</span>」${escapeHTML(seatText)}，請點擊下方圓桌任一空位或欲互換的座位`;
         cancelBtn.classList.remove('hidden');
       } else {
-        bannerText.textContent = '可直接拖曳下方名牌至圓桌座位，或點擊選取名牌後再點擊圓桌空位／欲互換的座位';
+        bannerText.textContent = '';
         cancelBtn.classList.add('hidden');
       }
     }
@@ -2039,7 +2050,7 @@ function toggleAdminMode(e) {
       renderSeatingWorkspace();
       if (selectedSeatGuestId) {
         const g = seatingGuests.find(x => x.id === selectedSeatGuestId);
-        if (g) showToast(`已選取「${g.name}」，請點擊下方圓桌任一空位或欲互換的座位`);
+        'if (g) showToast(`已選取「${g.name}」，請點擊下方圓桌任一空位或欲互換的座位`);'
       }
     }
 
@@ -2090,6 +2101,7 @@ function toggleAdminMode(e) {
       }).join('');
     }
 
+    // 需求 1（11點鐘方向 #1 起）、需求 2（#1, #2）、需求 5（桌位右上角【X】按鈕）
     function buildRoundTableSeatsHTML(tableNum) {
       const seatCount = 11;
       const radiusPercent = 38;
@@ -2099,6 +2111,7 @@ function toggleAdminMode(e) {
         const seatId = `T${tableNum}-${i}`;
         const shortSeatNum = `#${i}`;
         const fullSeatLabel = formatSeatDisplay(seatId);
+        // 11 點鐘方向對應 -120 度，順時針等分 360 / 11 度
         const angleDeg = -120 + (360 / seatCount) * (i - 1);
         const angleRad = (angleDeg * Math.PI) / 180;
         const leftPct = (50 + radiusPercent * Math.cos(angleRad)).toFixed(2);
@@ -2201,6 +2214,7 @@ function toggleAdminMode(e) {
         if (!layer) return;
 
         layer.addEventListener('click', e => {
+          // 需求 5：點擊桌位右上角【X】按鈕移回待入座名單
           const removeBtn = e.target.closest('.seat-remove-btn');
           if (removeBtn) {
             e.stopPropagation();
@@ -2371,10 +2385,11 @@ function toggleAdminMode(e) {
       icon?.classList.add('animate-spin');
       const synced = await loadFromGoogleSheet();
       syncGuestsFromWishesAndRenderSeating();
-      showToast(synced ? '已從試算表重新載入最新賓客名單！' : '已重新整理本地賓客名單');
+      showToast(synced ? '已從重新載入最新賓客名單！' : '已重新整理本地賓客名單');
       setTimeout(() => icon?.classList.remove('animate-spin'), 500);
     }
 
+    // 需求 3 & 4：拆分為「桌號」、「座位」並傳送統計數據至桌位管理工作表
     async function saveSeatingToSheet() {
       const btn = document.getElementById('saveSeatingBtn');
       const statusEl = document.getElementById('seatingSyncStatus');
