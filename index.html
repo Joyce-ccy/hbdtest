@@ -149,6 +149,7 @@
       box-shadow: 0 10px 24px -8px rgba(200, 168, 107, 0.42);
     }
 
+    /* 桌位管理拖曳與座位樣式 */
     .seat-node {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -232,19 +233,19 @@
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-  <button
-    id="adminToggleStarBtn"
-    type="button"
-    onclick="toggleAdminMode(event)"
-    title="切換管理員模式"
-    aria-label="切換管理員模式"
-    class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
-  >★</button>
-  <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition">
-    Howie 1st Birthday Party
-  </a>
-  <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
-</div>
+        <button
+            id="adminToggleStarBtn"
+            type="button"
+            onclick="toggleAdminMode(event)"
+            title="切換管理員模式"
+            aria-label="切換管理員模式"
+            class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
+        >★</button>
+        <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition">
+            Howie 1st Birthday Party
+        </a>
+        <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
+        </div>
 
       <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold">
         <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
@@ -390,6 +391,7 @@
             <button id="tabBtn-floorplan" type="button" onclick="switchTrafficTab('floorplan')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60"><span>樓層動線圖</span></button>
           </div>
 
+          <!-- 分頁 1：大眾運輸 -->
           <div id="panel-transit" class="space-y-5">
             <a href="https://drive.google.com/file/d/1tAS_ZrfYy5X1EE3aCPc3cUysHKGKPC5u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#EEF2F6] hover:bg-[#E3EAF2] border border-[#D8E1EB] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm">
               <div>
@@ -411,6 +413,7 @@
             <div id="transitDetailCard" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6"></div>
           </div>
 
+          <!-- 分頁 2：自行開車 -->
           <div id="panel-driving" class="hidden space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <a href="https://drive.google.com/file/d/1ra6NSKjR_iAuE-CilL-SNUB3QA1lwtOj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#FBF8F1] hover:bg-[#F6EFE0] border border-[#EAE1D0] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm">
@@ -460,6 +463,7 @@
             </div>
           </div>
 
+          <!-- 分頁 3：樓層動線圖 -->
           <div id="panel-floorplan" class="hidden space-y-4">
             <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 sm:p-5">
               <div class="flex items-center justify-between gap-2 mb-3.5">
@@ -762,20 +766,19 @@
               <span id="seatingSyncStatus" class="text-xs text-[#8A7D68]"></span>
             </div>
 
-            <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#F8FAFC] border-2 border-[#E2E8F0] p-4 sm:p-6 space-y-4 transition">
+            <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-4 transition">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">賓客列表</h2>
                     <span id="guestListCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#55677A] text-xs font-extrabold">0 位</span>
                   </div>
-                  <p id="selectionBannerText" class="text-xs sm:text-sm text-[#6E8195] mt-1">
-                    可直接拖曳下方名牌至圓桌座位，或點擊選取名牌後再點擊圓桌空位／欲互換的座位
+                  <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
+                    可直接拖曳名牌至下方圓桌座位，或點擊選取名牌後再點擊圓桌座位入座（點擊桌位右上角x或拖回此區可取消入座）。
                   </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                  <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="hidden px-2.5 py-1 rounded-lg bg-[#FDF2F2] text-[#C53030] border border-[#F3C6C6] text-xs font-bold cursor-pointer">取消選取</button>
                   <input id="guestSearchInput" type="text" oninput="renderGuestList()" placeholder="搜尋賓客暱稱或稱謂..." class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] text-sm text-[#2E3A46]" />
                   <div class="inline-flex rounded-xl bg-[#EEF2F6] p-1 text-xs font-bold">
                     <button type="button" id="filterBtn-all" onclick="setGuestFilter('all')" class="px-3 py-1 rounded-lg bg-[#6E8195] text-white cursor-pointer">全部</button>
@@ -790,7 +793,7 @@
                 <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="shrink-0 px-3.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition cursor-pointer">
                   取消選取
                 </button>
-              </div> 
+              </div>              
 
               <div id="seatingGuestList" class="flex flex-wrap gap-2.5 max-h-[260px] overflow-y-auto pr-1 p-1.5"></div>
             </div>
@@ -818,7 +821,7 @@
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                <div class="rounded-2xl bg-white border border-[#EAE1D0] p-4 shadow-sm flex flex-col items-center overflow-hidden">
+                <div class="rounded-2xl bg-white border-2 border-[#C8A86B] p-4 shadow-sm flex flex-col items-center overflow-hidden">
                   <div class="w-full flex items-center justify-between gap-2 mb-2">
                     <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] text-xs font-extrabold">
                       第一桌（主桌・11 席）
@@ -2023,17 +2026,20 @@
     }
 
     function updateSelectionBannerUI() {
+      const banner = document.getElementById('selectionBanner');
       const bannerText = document.getElementById('selectionBannerText');
       const cancelBtn = document.getElementById('cancelSelectionBtn');
-      if (!bannerText || !cancelBtn) return;
+      if (!banner || !bannerText || !cancelBtn) return;
 
       const selectedGuest = seatingGuests.find(g => g.id === selectedSeatGuestId);
       if (selectedGuest) {
         const seatText = selectedGuest.seatId ? `（目前於 ${formatSeatDisplay(selectedGuest.seatId)}）` : '（待入座）';
-        bannerText.innerHTML = `已選取「<span class="text-[#2E3A46] underline">${escapeHTML(selectedGuest.name)}</span>」${escapeHTML(seatText)}，請點擊下方圓桌任一空位或欲互換的座位`;
-        cancelBtn.classList.remove('hidden');
+        bannerText.innerHTML = `已選取「<span class="text-[#F6E2A6] underline">${escapeHTML(selectedGuest.name)}</span>」${escapeHTML(seatText)}，請點擊下方圓桌任一空位或欲互換的座位`;
+        banner.classList.remove('hidden');
+        cancelBtn.classList.remove('hidden');        
       } else {
         bannerText.textContent = '';
+        banner.classList.add('hidden');
         cancelBtn.classList.add('hidden');
       }
     }
@@ -2438,7 +2444,7 @@
 
       const timeLabel = formatBrowserTime(new Date());
       if (result.ok) {
-        if (statusEl) statusEl.textContent = `已同步工作表（總賓客數：${totalGuests}人、已排座位：${seatedCount}/22席、未排座位：${unseatedCount}人｜${timeLabel}）`;
+        'if (statusEl) statusEl.textContent = `已同步工作表（總賓客數：${totalGuests}人、已排座位：${seatedCount}/22席、未排座位：${unseatedCount}人｜${timeLabel}）`;'
         showToast('已儲存並同步至工作表！');
       } else {
         if (statusEl) statusEl.textContent = `已暫存於本機（${timeLabel}）`;
